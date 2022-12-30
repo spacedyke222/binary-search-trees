@@ -1,3 +1,12 @@
+//  <TODO Filename>
+//      <TODO: Describe the data structure here >
+//
+//  Author: <TODO: place your name here>
+//  CU ID: <TODO: place your CU ID here (4 letters - 4 digits)>
+//  GitHub Username: <TODO: place your GitHub user name here>
+//  Hours to complete lab: <TODO: place the number of hours needed to complete lab, do not count time reading or watching videos>
+//
+
 #include "BST.h"
 
 // constructor, initialize class variables and pointers here if need.
