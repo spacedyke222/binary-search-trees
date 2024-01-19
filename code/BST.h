@@ -21,67 +21,60 @@ struct bst_node {
 // greater than or equal to t's data value.
 class BST {
 public:
-  // constructor, initialize class variables and pointers here if need.
-  // Initially set root_ptr_ to a null shared_ptr of node
+  // The constructor initializes class variables and pointers here if needed.
+  // Set root_ptr_ to null.
   BST();
 
-  // deconstructor, if you are using shared_pointers you don't need to keep
-  // track of freeing memory and you can leave this blank
+  // deconstructor - use this to clean up all memory that the BST has allocated
+  // but not returned with the 'delete' keyword.
   ~BST();
 
   // init_node initializes a new bst_node from the heap using the given
   // data, and two NULL children, and returns a pointer to it.
-  bst_node* InitNode(int data);
+  bst_node* init_node(int data);
 
-  // insert places the new_node in a proper location in the tree
-  // while obeying the invariant. On return, root_ptr_
-  // points to the root of the tree.
-  void Insert(bst_node* new_node);
+  // insert places the new_node in a proper location in the tree while obeying
+  // the invariant. On return, root_ptr_ points to the root of the tree.
+  void insert(bst_node* new_node);
 
-  // insertData creates a new node with the given data value and
-  // inserts it similarly to insert().
-  void InsertData(int data);
+  // insert_data creates a new node with the given data value and inserts it
+  // into the tree. STRONG HINT: insert_data should use the insert method.
+  void insert_data(int data);
 
-  // remove removes a node from the tree whose data value matches the
-  // input. If no node in the tree contains the given data, this function
-  // has no effect.
-  void Remove(int data);
+  // This removes a node from the tree whose data value matches the input. If no
+  // node in the tree contains the given data, this function has no effect.
+  void remove(int data);
 
-  // contains returns true if any node in the subtree pointed to by t
+  // contains returns true if any node in the subtree pointed to by subt
   // contains the given data value, false otherwise.
-  bool Contains(bst_node* subt, int data);
+  bool contains(bst_node* subt, int data);
 
   // get_node searches through the subtree pointed to by subt for a node that
   // contains the given data value. If such a node is found, a pointer
   // to it is returned. Otherwise this function returns NULL.
-  bst_node* GetNode(bst_node* subt, int data);
+  bst_node* get_node(bst_node* subt, int data);
 
-  // size returns the number of nodes in the subtree pointed to by subt. If
-  // the tree is empty (t is NULL), it returns zero.
-  int Size(bst_node* subt);
+  // size returns the number of nodes in the subtree pointed to by subt. If the
+  // tree is empty (t is NULL), it returns zero.
+  int size(bst_node* subt);
 
-  // ToVector fills an integer vector to reflect the contents of the
-  // subtree pointed to by subt. Size of the filled array will be the same as
-  // the subtree's size (found with the size() function), and the order of the
-  // array elements are the same that is found during an INORDER traversal of
-  // the subtree.
+  // to_vector fills an integer vector to reflect the contents of the subtree
+  // pointed to by subt. Size of the filled array will be the same as the
+  // subtree's size (found with the size() function), and the order of the array
+  // elements are the same that is found during an INORDER traversal of the
+  // subtree.
   //
   // Note: the vector "vec" will be passed to this function as an empty vector
-  // and you can add elements to it by using push_back() member function of
-  // vector class. for example to add an integer stored at variable "a" you can
-  // do vec.push_back(a); vector<int> is a cpp class which defines a vector of
-  // type int. for example one can define an empty vector like: vector<int>
-  // my_vec; and pass that vector by reference to ToArray function to be filled
-  // like: ToVector(somesharedpointer, my_vec)
-  void ToVector(bst_node* subt, vector<int>& vec);
+  // and you can add elements to it by using push_back() member function (e.g.
+  // vec.push_back(4) adds 4 to the end of the vector).
+  void to_vector(bst_node* subt, vector<int>& vec);
 
-  // This function is implemented for you
-  // Returns the root pointer
-  bst_node* GetRoot();
+  // This function is implemented for you. It returns the root pointer.
+  bst_node* get_root();
 
-  // This function is implemented for you
-  // sets a given pointer as the top pointer
-  void SetRoot(bst_node* root_ptr);
+  // This function is implemented for you. It sets a given pointer as the new
+  // root pointer.
+  void set_root(bst_node* root_ptr);
 
   // you can add add more public member variables and member functions here if
   // you need

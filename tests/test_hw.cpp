@@ -96,13 +96,13 @@ bst_node* HandBuildTree() {
 TEST_F(test_BST, TestConstructor) {
   BST mybst;
   // expect root to be NULL when BST object constructed
-  ASSERT_FALSE(mybst.GetRoot());
+  ASSERT_FALSE(mybst.get_root());
   add_points_to_grade(2);
 }
 
 TEST_F(test_BST, TestInit) {
   BST mybst;
-  bst_node* nodeptr = mybst.InitNode(4);
+  bst_node* nodeptr = mybst.init_node(4);
   ASSERT_TRUE(nodeptr);
   add_points_to_grade(1);
   ASSERT_EQ(4, nodeptr->data);
@@ -134,10 +134,10 @@ TEST_F(test_BST, TestInsert) {
 
   // insert them
   BST mybst;
-  mybst.Insert(top);
-  mybst.Insert(one);
-  mybst.Insert(three);
-  mybst.Insert(four);
+  mybst.insert(top);
+  mybst.insert(one);
+  mybst.insert(three);
+  mybst.insert(four);
 
   // expect pointer addresses to be same
   ASSERT_EQ(one, top->left);
@@ -169,35 +169,35 @@ TEST_F(test_BST, TestInsertData) {
 
   // insert them
   BST mybst;
-  mybst.InsertData(2);
-  mybst.InsertData(1);
-  mybst.InsertData(3);
-  mybst.InsertData(4);
+  mybst.insert_data(2);
+  mybst.insert_data(1);
+  mybst.insert_data(3);
+  mybst.insert_data(4);
 
   // root shouldn't be null
-  ASSERT_TRUE(mybst.GetRoot());
+  ASSERT_TRUE(mybst.get_root());
   add_points_to_grade(0.7);
 
   // check for values in the nodes
-  ASSERT_EQ(2, mybst.GetRoot()->data);
+  ASSERT_EQ(2, mybst.get_root()->data);
   add_points_to_grade(0.7);
-  ASSERT_EQ(1, mybst.GetRoot()->left->data);
+  ASSERT_EQ(1, mybst.get_root()->left->data);
   add_points_to_grade(0.7);
-  ASSERT_EQ(3, mybst.GetRoot()->right->data);
+  ASSERT_EQ(3, mybst.get_root()->right->data);
   add_points_to_grade(0.7);
-  ASSERT_EQ(4, mybst.GetRoot()->right->right->data);
+  ASSERT_EQ(4, mybst.get_root()->right->right->data);
   add_points_to_grade(0.7);
 
   // check for NULLs in the leafs
-  ASSERT_FALSE(mybst.GetRoot()->left->left);
+  ASSERT_FALSE(mybst.get_root()->left->left);
   add_points_to_grade(0.7);
-  ASSERT_FALSE(mybst.GetRoot()->left->right);
+  ASSERT_FALSE(mybst.get_root()->left->right);
   add_points_to_grade(0.7);
-  ASSERT_FALSE(mybst.GetRoot()->right->left);
+  ASSERT_FALSE(mybst.get_root()->right->left);
   add_points_to_grade(0.7);
-  ASSERT_FALSE(mybst.GetRoot()->right->right->left);
+  ASSERT_FALSE(mybst.get_root()->right->right->left);
   add_points_to_grade(0.7);
-  ASSERT_FALSE(mybst.GetRoot()->right->right->right);
+  ASSERT_FALSE(mybst.get_root()->right->right->right);
   add_points_to_grade(0.7);
 }
 
@@ -206,7 +206,7 @@ TEST_F(test_BST, TestSize) {
   bst_node* top = HandBuildTree();
 
   BST mybst;
-  ASSERT_EQ(6, mybst.Size(top));
+  ASSERT_EQ(6, mybst.size(top));
   add_points_to_grade(6);
 }
 
@@ -217,27 +217,27 @@ TEST_F(test_BST, TestContains) {
 
   BST mybst;
 
-  ASSERT_TRUE(mybst.Contains(top, 0));
-  ASSERT_TRUE(mybst.Contains(top, 1));
+  ASSERT_TRUE(mybst.contains(top, 0));
+  ASSERT_TRUE(mybst.contains(top, 1));
   add_points_to_grade(0.8);
-  ASSERT_TRUE(mybst.Contains(top, 2));
+  ASSERT_TRUE(mybst.contains(top, 2));
   add_points_to_grade(0.8);
-  ASSERT_TRUE(mybst.Contains(top, 3));
+  ASSERT_TRUE(mybst.contains(top, 3));
   add_points_to_grade(0.8);
-  ASSERT_TRUE(mybst.Contains(top, 4));
+  ASSERT_TRUE(mybst.contains(top, 4));
   add_points_to_grade(0.8);
-  ASSERT_TRUE(mybst.Contains(top, 5));
+  ASSERT_TRUE(mybst.contains(top, 5));
   add_points_to_grade(0.8);
 
-  ASSERT_FALSE(mybst.Contains(top, 22));
+  ASSERT_FALSE(mybst.contains(top, 22));
   add_points_to_grade(0.8);
-  ASSERT_FALSE(mybst.Contains(top, -1));
+  ASSERT_FALSE(mybst.contains(top, -1));
   add_points_to_grade(0.8);
-  ASSERT_FALSE(mybst.Contains(top, 10));
+  ASSERT_FALSE(mybst.contains(top, 10));
   add_points_to_grade(0.8);
-  ASSERT_FALSE(mybst.Contains(top, 6));
+  ASSERT_FALSE(mybst.contains(top, 6));
   add_points_to_grade(0.8);
-  ASSERT_FALSE(mybst.Contains(top, 78));
+  ASSERT_FALSE(mybst.contains(top, 78));
   add_points_to_grade(0.8);
 }
 
@@ -247,7 +247,7 @@ TEST_F(test_BST, TestGetNode) {
   {
     BST mybst;
     bst_node* empty(NULL);
-    bst_node* result = mybst.GetNode(empty, 50);
+    bst_node* result = mybst.get_node(empty, 50);
     // result should be NULL
     ASSERT_FALSE(result);
     add_points_to_grade(1);
@@ -256,26 +256,26 @@ TEST_F(test_BST, TestGetNode) {
   {
     BST mybst;
     bst_node* top = HandBuildTree();
-    ASSERT_FALSE(mybst.GetNode(top, 42));
+    ASSERT_FALSE(mybst.get_node(top, 42));
     add_points_to_grade(0.5);
-    ASSERT_FALSE(mybst.GetNode(top, -1));
+    ASSERT_FALSE(mybst.get_node(top, -1));
     add_points_to_grade(0.5);
   }
   // tests getting nodes that we know are there.
   {
     BST mybst;
     bst_node* top = HandBuildTree();
-    ASSERT_EQ(mybst.GetNode(top, 0), top->left);
+    ASSERT_EQ(mybst.get_node(top, 0), top->left);
     add_points_to_grade(0.5);
-    ASSERT_EQ(mybst.GetNode(top, 1), top);
+    ASSERT_EQ(mybst.get_node(top, 1), top);
     add_points_to_grade(0.5);
-    ASSERT_EQ(mybst.GetNode(top, 2), top->right->left->left);
+    ASSERT_EQ(mybst.get_node(top, 2), top->right->left->left);
     add_points_to_grade(0.5);
-    ASSERT_EQ(mybst.GetNode(top, 3), top->right->left);
+    ASSERT_EQ(mybst.get_node(top, 3), top->right->left);
     add_points_to_grade(0.5);
-    ASSERT_EQ(mybst.GetNode(top, 4), top->right);
+    ASSERT_EQ(mybst.get_node(top, 4), top->right);
     add_points_to_grade(0.5);
-    ASSERT_EQ(mybst.GetNode(top, 5), top->right->right);
+    ASSERT_EQ(mybst.get_node(top, 5), top->right->right);
     add_points_to_grade(0.5);
   }
 }
@@ -287,11 +287,11 @@ TEST_F(test_BST, TestRemove1child) {
     bst_node* top = HandBuildTree();
 
     BST mybst;
-    mybst.SetRoot(top);
+    mybst.set_root(top);
 
     // remove the leaf node 5
     // try removing a leaf
-    mybst.Remove(5);
+    mybst.remove(5);
     ASSERT_FALSE(top->right->right);
     add_points_to_grade(0.5);
   }
@@ -301,9 +301,9 @@ TEST_F(test_BST, TestRemove1child) {
     bst_node* top = HandBuildTree();
 
     BST mybst;
-    mybst.SetRoot(top);
+    mybst.set_root(top);
 
-    mybst.Remove(3);
+    mybst.remove(3);
     ASSERT_FALSE(top->right->left->left);
     add_points_to_grade(0.5);
     ASSERT_EQ(2, top->right->left->data);
@@ -315,20 +315,20 @@ TEST_F(test_BST, TestRemovefork) {
   {
     bst_node* top = HandBuildTree();
     BST mybst;
-    mybst.SetRoot(top);
+    mybst.set_root(top);
     // Remove a node with two children (root)
-    mybst.Remove(1);
-    ASSERT_EQ(2, mybst.GetRoot()->data);
+    mybst.remove(1);
+    ASSERT_EQ(2, mybst.get_root()->data);
     add_points_to_grade(0.25);
-    ASSERT_FALSE(mybst.GetRoot()->right->left->left);
+    ASSERT_FALSE(mybst.get_root()->right->left->left);
     add_points_to_grade(0.25);
   }
   {
     bst_node* top = HandBuildTree();
     BST mybst;
-    mybst.SetRoot(top);
+    mybst.set_root(top);
     // Remove a node with two children (non-root)
-    mybst.Remove(4);
+    mybst.remove(4);
     ASSERT_EQ(5, top->right->data);
     add_points_to_grade(1);
     ASSERT_EQ(1, top->data);
@@ -356,7 +356,7 @@ TEST_F(test_BST, TestToVector) {
   vector<int> vec;
 
   // ToVector function should update all vector indices with values from tree
-  mybst.ToVector(top, vec);
+  mybst.to_vector(top, vec);
 
   // check if vec was filled in
   ASSERT_EQ(6, vec.size());
