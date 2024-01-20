@@ -8,11 +8,7 @@ BST::BST() {
 
 BST::~BST() {}
 
-bst_node* BST::init_node(int data) {
-  // Your code here
-  bst_node* ret;
-  return ret;
-}
+bst_node* BST::init_node(int data) { return NULL; }
 
 void BST::insert(bst_node* new_node) {
   // Your code here

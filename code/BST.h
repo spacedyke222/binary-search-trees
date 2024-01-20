@@ -39,6 +39,7 @@ public:
 
   // insert_data creates a new node with the given data value and inserts it
   // into the tree. STRONG HINT: insert_data should use the insert method.
+  // ANOTHER STRONG HINT: consider using init_node(data) to create a bst_node*.
   void insert_data(int data);
 
   // This removes a node from the tree whose data value matches the input. If no
