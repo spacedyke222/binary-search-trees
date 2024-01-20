@@ -280,62 +280,58 @@ TEST_F(test_BST, TestGetNode) {
   }
 }
 
-TEST_F(test_BST, TestRemove1child) {
-  // Create separate scopes for this test.
-  {
-    // Hand build a node with 0, 1, 2, 3, 4, 5 in it.
-    bst_node* top = HandBuildTree();
+TEST_F(test_BST, TestRemoveNoChildren) {
 
-    BST mybst;
-    mybst.set_root(top);
+  // Hand build a node with 0, 1, 2, 3, 4, 5 in it.
+  bst_node* top = HandBuildTree();
 
-    // remove the leaf node 5
-    // try removing a leaf
-    mybst.remove(5);
-    ASSERT_FALSE(top->right->right);
-    add_points_to_grade(0.5);
-  }
-  {
-    // Tests removing a branch with one child.
-    // Hand build a node with 0, 1, 2, 3, 4, 5 in it.
-    bst_node* top = HandBuildTree();
+  BST mybst;
+  mybst.set_root(top);
 
-    BST mybst;
-    mybst.set_root(top);
-
-    mybst.remove(3);
-    ASSERT_FALSE(top->right->left->left);
-    add_points_to_grade(0.5);
-    ASSERT_EQ(2, top->right->left->data);
-    add_points_to_grade(0.5);
-  }
+  // remove the leaf node 5
+  // try removing a leaf
+  mybst.remove(5);
+  ASSERT_FALSE(top->right->right);
+  add_points_to_grade(0.5);
 }
 
-TEST_F(test_BST, TestRemovefork) {
-  {
-    bst_node* top = HandBuildTree();
-    BST mybst;
-    mybst.set_root(top);
-    // Remove a node with two children (root)
-    mybst.remove(1);
-    ASSERT_EQ(2, mybst.get_root()->data);
-    add_points_to_grade(0.25);
-    ASSERT_FALSE(mybst.get_root()->right->left->left);
-    add_points_to_grade(0.25);
-  }
-  {
-    bst_node* top = HandBuildTree();
-    BST mybst;
-    mybst.set_root(top);
-    // Remove a node with two children (non-root)
-    mybst.remove(4);
-    ASSERT_EQ(5, top->right->data);
-    add_points_to_grade(1);
-    ASSERT_EQ(1, top->data);
-    add_points_to_grade(1);
-    ASSERT_FALSE(top->right->right);
-    add_points_to_grade(1);
-  }
+TEST_F(test_BST, TestRemoveOneChild) {
+  bst_node* top = HandBuildTree();
+
+  BST mybst;
+  mybst.set_root(top);
+
+  mybst.remove(3);
+  ASSERT_FALSE(top->right->left->left);
+  add_points_to_grade(0.5);
+  ASSERT_EQ(2, top->right->left->data);
+  add_points_to_grade(0.5);
+}
+
+TEST_F(test_BST, TestRemoveRootWithTwoChildren) {
+  bst_node* top = HandBuildTree();
+  BST mybst;
+  mybst.set_root(top);
+  // Remove a node with two children (root)
+  mybst.remove(1);
+  ASSERT_EQ(2, mybst.get_root()->data);
+  add_points_to_grade(0.25);
+  ASSERT_FALSE(mybst.get_root()->right->left->left);
+  add_points_to_grade(0.25);
+}
+
+TEST_F(test_BST, TestRemoveInnerWithTwoChildren) {
+  bst_node* top = HandBuildTree();
+  BST mybst;
+  mybst.set_root(top);
+  // Remove a node with two children (non-root)
+  mybst.remove(4);
+  ASSERT_EQ(5, top->right->data);
+  add_points_to_grade(1);
+  ASSERT_EQ(1, top->data);
+  add_points_to_grade(1);
+  ASSERT_FALSE(top->right->right);
+  add_points_to_grade(1);
 }
 
 bool VectorContains(vector<int>& vec, int value) {
