@@ -3,7 +3,9 @@
 #include "BST.h"
 
 BST::BST() {
-  // Your code here
+  // Here is one way to implement the constructor. Keep or change it, up to you.
+  root = new bst_node*;
+  *root = NULL;
 }
 
 BST::~BST() {}
@@ -43,10 +45,12 @@ void BST::to_vector(bst_node* subt, vector<int>& vec) {
 
 bst_node* BST::get_root() {
   // This function is implemented for you
-  return root_ptr_;
+  if (*root == NULL)
+    return NULL;
+  return *root;
 }
 
-void BST::set_root(bst_node* root_ptr) {
+void BST::set_root(bst_node** new_root) {
   // This function is implemented for you
-  root_ptr_ = root_ptr;
+  root = new_root;
 }

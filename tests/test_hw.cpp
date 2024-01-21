@@ -149,23 +149,6 @@ TEST_F(test_BST, TestInsert) {
 }
 
 TEST_F(test_BST, TestInsertData) {
-  // hand build four nodes
-  bst_node* top(new bst_node);
-  top->data = 2;
-  top->left = NULL;
-  top->right = NULL;
-  bst_node* one(new bst_node);
-  one->data = 1;
-  one->left = NULL;
-  one->right = NULL;
-  bst_node* three(new bst_node);
-  three->data = 3;
-  three->left = NULL;
-  three->right = NULL;
-  bst_node* four(new bst_node);
-  four->data = 4;
-  four->left = NULL;
-  four->right = NULL;
 
   // insert them
   BST mybst;
@@ -286,7 +269,7 @@ TEST_F(test_BST, TestRemoveNoChildren) {
   bst_node* top = HandBuildTree();
 
   BST mybst;
-  mybst.set_root(top);
+  mybst.set_root(&top);
 
   // remove the leaf node 5
   // try removing a leaf
@@ -299,7 +282,7 @@ TEST_F(test_BST, TestRemoveOneChild) {
   bst_node* top = HandBuildTree();
 
   BST mybst;
-  mybst.set_root(top);
+  mybst.set_root(&top);
 
   mybst.remove(3);
   ASSERT_FALSE(top->right->left->left);
@@ -311,7 +294,7 @@ TEST_F(test_BST, TestRemoveOneChild) {
 TEST_F(test_BST, TestRemoveRootWithTwoChildren) {
   bst_node* top = HandBuildTree();
   BST mybst;
-  mybst.set_root(top);
+  mybst.set_root(&top);
   // Remove a node with two children (root)
   mybst.remove(1);
   ASSERT_EQ(2, mybst.get_root()->data);
@@ -323,7 +306,7 @@ TEST_F(test_BST, TestRemoveRootWithTwoChildren) {
 TEST_F(test_BST, TestRemoveInnerWithTwoChildren) {
   bst_node* top = HandBuildTree();
   BST mybst;
-  mybst.set_root(top);
+  mybst.set_root(&top);
   // Remove a node with two children (non-root)
   mybst.remove(4);
   ASSERT_EQ(5, top->right->data);

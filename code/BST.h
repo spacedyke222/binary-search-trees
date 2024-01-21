@@ -22,7 +22,7 @@ struct bst_node {
 class BST {
 public:
   // The constructor initializes class variables and pointers here if needed.
-  // Set root_ptr_ to null.
+  // Set root to null.
   BST();
 
   // deconstructor - use this to clean up all memory that the BST has allocated
@@ -34,7 +34,7 @@ public:
   bst_node* init_node(int data);
 
   // insert places the new_node in a proper location in the tree while obeying
-  // the invariant. On return, root_ptr_ points to the root of the tree.
+  // the invariant. On return, root points to the root of the tree.
   void insert(bst_node* new_node);
 
   // insert_data creates a new node with the given data value and inserts it
@@ -75,14 +75,14 @@ public:
 
   // This function is implemented for you. It sets a given pointer as the new
   // root pointer.
-  void set_root(bst_node* root_ptr);
+  void set_root(bst_node** new_root);
 
   // you can add add more public member variables and member functions here if
   // you need
 
 private:
-  // this pointer always will point to root of the tree
-  bst_node* root_ptr_;
+  // this double pointer always will point to the root pointer of the tree
+  bst_node** root;
   // you can add add more private member variables and member functions here if
   // you need
 };
