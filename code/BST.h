@@ -44,6 +44,10 @@ public:
 
   // This removes a node from the tree whose data value matches the input. If no
   // node in the tree contains the given data, this function has no effect.
+  //
+  // Implementation note: when removing a node, you often must do some pointer
+  // adjustments involing either the predecessor or successor. The unit tests
+  // expect you to use the successor in those cases.
   void remove(int data);
 
   // contains returns true if any node in the subtree pointed to by subt
