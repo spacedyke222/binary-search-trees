@@ -89,6 +89,8 @@ private:
   bst_node** root;
   // you can add add more private member variables and member functions here if
   // you need
+  bst_node* currnode; //need a moving cursor.
+  bst_node* succnode; //successor node
 };
 
 #endif // BST_H__
